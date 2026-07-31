@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fraud Detection System</title>
+    <style>
+        body { font-family: sans-serif; background: #eef2f3; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); width: 360px; text-align: center; }
+        input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+        button { width: 96%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        .result { margin-top: 20px; font-weight: bold; font-size: 16px; padding: 10px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Fraud Detection System</h2>
+        <form action="/predict" method="post">
+            <input type="number" step="any" name="amount" placeholder="Transaction Amount ($)" required><br>
+            <input type="number" step="any" name="time" placeholder="Time (Seconds)" required><br>
+            <input type="number" step="any" name="v1" placeholder="Feature V1" required><br>
+            <input type="number" step="any" name="v2" placeholder="Feature V2" required><br>
+            <button type="submit">Analyze Transaction</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result" style="color: {{ color }}; border: 1px solid {{ color }};">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
